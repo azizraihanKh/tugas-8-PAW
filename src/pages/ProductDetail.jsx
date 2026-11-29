@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProductById } from "../services/productService";
+import { useFavorites } from "../context/FavoritesContext";
 
 function ProductDetail() {
   const { id } = useParams();
-
+  const { toggleFavorite, isFavorite } = useFavorites();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,6 +62,17 @@ function ProductDetail() {
           </div>
 
           <h2 className="detail-price">${product.price.toFixed(2)}</h2>
+          
+          <button
+            className={`favorite-button ${
+              isFavorite(product.id) ? "favorited" : ""
+            }`}
+            onClick={() => toggleFavorite(product)}
+          >
+            {isFavorite(product.id)
+              ? "♥ Hapus dari Favorit"
+              : "♡ Tambahkan ke Favorit"}
+          </button>
 
           <p className="detail-description">{product.description}</p>
         </div>

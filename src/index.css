@@ -374,3 +374,68 @@ button {
   display: block;
   min-width: 0;
 }
+
+
+/* Favorite Button */
+.favorite-button {
+  width: fit-content;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #2563eb;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.favorite-button:hover {
+  background-color: #eff6ff;
+}
+
+.favorite-button.favorited {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+
+/* Favorites Page */
+.favorites-description {
+  margin-top: 10px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.empty-favorites {
+  margin-top: 40px;
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.empty-favorites h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.empty-favorites p {
+  margin-bottom: 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.browse-products-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.browse-products-button:hover {
+  background-color: #1d4ed8;
+}
