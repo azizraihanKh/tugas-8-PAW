@@ -1,5 +1,72 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getProductById } from "../services/productService";
+
 function ProductDetail() {
-  return <h1>Detail Produk</h1>
+  const { id } = useParams();
+
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchProduct() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getProductById(id);
+        setProduct(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProduct();
+  }, [id]);
+
+  if (loading) {
+    return <p>Memuat detail produk...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+  if (!product || !product.id) {
+    return <p>Produk tidak ditemukan.</p>;
+  }
+
+  return (
+    <section className="product-detail">
+      <Link to="/products" className="back-link">
+        ← Kembali ke Produk
+      </Link>
+
+      <div className="detail-content">
+        <div className="detail-image">
+          <img src={product.image} alt={product.title} />
+        </div>
+
+        <div className="detail-info">
+          <p className="product-category">{product.category}</p>
+
+          <h1>{product.title}</h1>
+
+          <div className="product-rating">
+            <span>★ {product.rating?.rate ?? "-"}</span>
+            <span>({product.rating?.count ?? 0} ulasan)</span>
+          </div>
+
+          <h2 className="detail-price">${product.price.toFixed(2)}</h2>
+
+          <p className="detail-description">{product.description}</p>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default ProductDetail
+export default ProductDetail;
