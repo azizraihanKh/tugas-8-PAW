@@ -81,15 +81,19 @@ function Products() {
       <CategoryFilter categories={categories} />
       <SortSelect />
 
-      <div className="product-list">
-        {paginatedProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <p>Produk tidak ditemukan.</p>
+      ) : (
+        <>
+          <div className="product-list">
+            {paginatedProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
 
-      {filteredProducts.length === 0 && <p>Produk tidak ditemukan.</p>}
-      <Pagination totalPages={totalPages} />
-      
+          <Pagination totalPages={totalPages} />
+        </>
+      )}
     </section>
   );
 }
